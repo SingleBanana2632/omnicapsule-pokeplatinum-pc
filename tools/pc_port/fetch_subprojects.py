@@ -57,9 +57,15 @@ def yyjson():
     with tarfile.open(fileobj=io.BytesIO(data)) as t:
         t.extractall(SUB)
     for patch in [p.strip() for p in w.get("diff_files", "").split(",") if p.strip()]:
+        # Patches are read as bytes with LF endings: a Windows checkout may have turned
+        # them into CRLF, which git apply then rejects against the LF yyjson sources.
+        with open(os.path.join(SUB, "packagefiles", patch), "rb") as f:
+            text = f.read().replace(b"\r\n", b"\n")
+        r = subprocess.run(["git", "apply", "--unsafe-paths", "--directory", os.path.relpath(dest, ROOT).replace(os.sep, "/"), "-"],
+                           cwd=ROOT, input=text, check=False)
         # The always-native patch only touches meson.build (not used here).
-        subprocess.run(["git", "apply", "--unsafe-paths", "--directory", os.path.relpath(dest, ROOT).replace(os.sep, "/"),
-                        os.path.join(SUB, "packagefiles", patch)], cwd=ROOT, check=False)
+        if r.returncode != 0 and "always-native" not in patch:
+            sys.exit("yyjson: patch %s did not apply" % patch)
 
 
 def main():
