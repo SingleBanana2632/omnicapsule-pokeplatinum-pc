@@ -5,6 +5,11 @@
 #include "rtc.h"
 #include "savedata.h"
 
+#ifdef PLATFORM_PC
+/* The save format is the DS one: 64-bit members on 4-byte boundaries (-fpack-struct=4). */
+_Static_assert(sizeof(SystemData) == 92, "SystemData must keep the DS layout");
+#endif
+
 int SystemData_SaveSize()
 {
     return sizeof(SystemData);

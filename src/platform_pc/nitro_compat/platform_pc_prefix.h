@@ -16,6 +16,16 @@
 #undef __sptr
 #endif
 
+/* The game is built with -fpack-struct=4. C runtime structures keep their normal layout. */
+#pragma pack(push, 8)
+#include <setjmp.h>
+#include <stddef.h>
+#include <stdint.h>
+#include <stdlib.h>
+#include <string.h>
+#include <time.h>
+#pragma pack(pop)
+
 /*
  * PC_PTR32: pointer member stored on 32 bits, as on the DS.
  *

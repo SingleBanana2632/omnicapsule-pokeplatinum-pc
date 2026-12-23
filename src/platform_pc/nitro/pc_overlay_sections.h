@@ -5,6 +5,8 @@
 #ifndef PC_OVERLAY_SECTIONS_H
 #define PC_OVERLAY_SECTIONS_H
 
+#pragma pack(push, 8)
+
 typedef struct PcOverlayData {
     char *begin;   /* first byte of the overlay's .data + .bss */
     char *end;     /* one past the last byte */
@@ -16,5 +18,7 @@ extern const PcOverlayData gPcOverlayData[];
 /* Every other game variable (main program + game-facing Nitro layer):
  * restored by a soft reset. */
 extern const PcOverlayData gPcMainData;
+
+#pragma pack(pop)
 
 #endif

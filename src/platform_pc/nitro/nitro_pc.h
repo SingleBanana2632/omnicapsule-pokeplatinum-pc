@@ -12,6 +12,8 @@
 #include "hw_pc.h"
 #include "platform_pc.h"
 
+#pragma pack(push, 8)
+
 /* Brings up the Nitro layer: memory map, OS arenas, tick, IRQ table, FS.
  * data_dir forces a single NitroFS root; NULL uses the standard layers for
  * `lang` (mods/<lang>, mods, pc_data/<lang>, files). save_path is the
@@ -59,5 +61,7 @@ uintptr_t pc_nitro_check_ptr32(const void *p, const char *file, int line);
 /* wm_pc.c: the wireless manager as an empty radio. */
 void pc_wm_vblank(void);
 void pc_wm_reset(void);
+
+#pragma pack(pop)
 
 #endif /* PPL_NITRO_PC_H */

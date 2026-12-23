@@ -22,6 +22,8 @@
 #include <stdbool.h>
 #include <stdint.h>
 
+#pragma pack(push, 8)
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -72,5 +74,7 @@ void pc_hw_set_vcount(uint16_t line);
 #ifdef __cplusplus
 }
 #endif
+
+#pragma pack(pop)
 
 #endif /* PPL_HW_PC_H */
